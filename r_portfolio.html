@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сергей Руденко — Backend Python Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0c0f;
+    --bg2: #0f1217;
+    --bg3: #161b22;
+    --bg4: #1c2330;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --accent-glow: rgba(59,130,246,0.15);
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.1);
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #475569;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* GRID BG */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,12,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent2);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 64px;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  h1 span { color: var(--accent2); }
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--text2);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: var(--text2);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 36px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-1px); }
+
+  /* SECTIONS */
+  section { margin-bottom: 72px; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .skill-cell {
+    background: var(--bg2);
+    padding: 16px 18px;
+    transition: background 0.2s;
+  }
+  .skill-cell:hover { background: var(--bg3); }
+  .skill-name {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    background: var(--bg4);
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+  .tag.accent { background: var(--accent-glow); color: var(--accent2); border-color: rgba(59,130,246,0.2); }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--border2); }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 10px 0 0 10px;
+  }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .exp-title {
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .exp-period {
+    font-size: 11px;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid rgba(34,197,94,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .exp-company {
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .exp-list li {
+    font-size: 13px;
+    color: var(--text2);
+    padding-left: 18px;
+    position: relative;
+  }
+  .exp-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 10px;
+    top: 3px;
+  }
+  .exp-list li strong { color: var(--text); }
+  .exp-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+    transform: translateY(-3px);
+  }
+  .project-card::after {
+    content: '↗';
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 16px;
+    color: var(--text3);
+    transition: color 0.2s;
+  }
+  .project-card:hover::after { color: var(--accent2); }
+  .project-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(59,130,246,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .project-name {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    padding-right: 28px;
+  }
+  .project-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .project-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .project-features li {
+    font-size: 11px;
+    color: var(--text3);
+    padding-left: 14px;
+    position: relative;
+  }
+  .project-features li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 3px;
+    padding: 2px 8px;
+    margin-bottom: 4px;
+  }
+  .demo-badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .edu-year {
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+  }
+  .edu-title {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .edu-sub {
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+  .contact-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text2);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-item:hover {
+    border-color: var(--accent);
+    color: var(--accent2);
+    background: var(--bg3);
+  }
+  .contact-icon { font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer p { font-size: 11px; color: var(--text3); }
+
+  @media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">SR_</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Стек</a></li>
+      <li><a href="#experience">Опыт</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">open to work · удалённо</div>
+    <h1>Сергей<br><span>Руденко</span></h1>
+    <p class="hero-sub">Backend Python Developer</p>
+    <p class="hero-desc">
+      Backend-разработчик с коммерческим опытом в Интерфаксе. Специализируюсь на высоконагруженных
+      парсерах, REST API и Telegram-ботах. Ищу позицию Middle Backend Developer с ростом
+      в продуктовой команде.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">▸ &nbsp;Посмотреть проекты</a>
+      <a href="#contact" class="btn btn-outline">Связаться</a>
+      <a href="https://github.com/Sergqmts" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">// технический стек</div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="skill-name">Языки</div>
+        <div class="skill-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Фреймворки</div>
+        <div class="skill-tags">
+          <span class="tag accent">Flask</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Django</span>
+          <span class="tag">aiogram</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Базы данных</div>
+        <div class="skill-tags">
+          <span class="tag accent">PostgreSQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">ORM</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">API & Async</div>
+        <div class="skill-tags">
+          <span class="tag accent">REST API</span>
+          <span class="tag">asyncio</span>
+          <span class="tag">WebSocket</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Парсинг</div>
+        <div class="skill-tags">
+          <span class="tag accent">BeautifulSoup</span>
+          <span class="tag">Requests</span>
+          <span class="tag">RSS</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Безопасность</div>
+        <div class="skill-tags">
+          <span class="tag accent">JWT</span>
+          <span class="tag">OAuth2</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Инфраструктура</div>
+        <div class="skill-tags">
+          <span class="tag accent">Git</span>
+          <span class="tag">Docker</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Тестирование</div>
+        <div class="skill-tags">
+          <span class="tag accent">Pytest</span>
+          <span class="tag">Algorithms</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Английский</div>
+        <div class="skill-tags">
+          <span class="tag">B1 технический</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">// опыт работы</div>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-title">Python Developer / Редактор-консультант</div>
+        <div class="exp-period">май 2024 — н.в.</div>
+      </div>
+      <div class="exp-company">Интерфакс — медиахолдинг, IT-отдел · Москва</div>
+      <ul class="exp-list">
+        <li>Разработка и оптимизация парсеров для автоматического сбора данных в рамках проекта <strong>Scan</strong></li>
+        <li>Написал Python-скрипт, повысивший точность HTTP-запросов к целевым сайтам на <strong>+30%</strong></li>
+        <li>Разработал JavaScript-скрипт для обхода системных ошибок при парсинге — сокращение времени обработки на <strong>−25%</strong></li>
+        <li>Проектирование и ведение схем <strong>MySQL</strong> для хранения и обработки собранных данных</li>
+        <li>Участие в платформе <strong>Scan</strong> — автоматизация сбора и анализа медиаданных</li>
+      </ul>
+      <div class="exp-stack">
+        <span class="tag accent">Python</span>
+        <span class="tag accent">JavaScript</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">BeautifulSoup</span>
+        <span class="tag">Requests</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">// проекты</div>
+    <div class="projects-grid">
+
+      <a href="https://socnet.up.railway.app/" target="_blank" class="project-card">
+        <div class="project-icon">🌐</div>
+        <div>
+          <div class="demo-badge">live demo</div>
+          <div class="project-name">VibeHub</div>
+        </div>
+        <p class="project-desc">Полноценная социальная платформа с реалтайм-функциями. Развёрнута на тестовом сервере.</p>
+        <ul class="project-features">
+          <li>Регистрация: JWT-токены + OAuth2</li>
+          <li>Посты, лайки, комментарии, подписки</li>
+          <li>Личные сообщения через WebSocket</li>
+          <li>Тематические сообщества и лента</li>
+          <li>REST API backend</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag accent">Flask</span>
+          <span class="tag accent">PostgreSQL</span>
+          <span class="tag">WebSocket</span>
+          <span class="tag">JWT</span>
+          <span class="tag">OAuth2</span>
+        </div>
+      </a>
+
+      <a href="https://t.me/glaynut_veherkom_bot" target="_blank" class="project-card">
+        <div class="project-icon">🎬</div>
+        <div>
+          <div class="demo-badge">telegram bot</div>
+          <div class="project-name">Кино-поиск</div>
+        </div>
+        <p class="project-desc">Telegram-бот поиска фильмов с интеграцией Кинопоиска и историей запросов.</p>
+        <ul class="project-features">
+          <li>Поиск фильмов по названию через API</li>
+          <li>Полная информация о фильме</li>
+          <li>История поиска пользователей в MySQL</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag accent">aiogram</span>
+          <span class="tag accent">MySQL</span>
+          <span class="tag">REST API</span>
+        </div>
+      </a>
+
+      <a href="files_sites/demo_news.html" target="_blank" class="project-card">
+        <div class="project-icon">📰</div>
+        <div>
+          <div class="demo-badge">web demo</div>
+          <div class="project-name">РосВестник</div>
+        </div>
+        <p class="project-desc">Новостной портал с современным дизайном, лентой статей и тематическими рубриками.</p>
+        <ul class="project-features">
+          <li>Адаптивная вёрстка под все устройства</li>
+          <li>Категории и навигация по рубрикам</li>
+          <li>Карточки материалов с превью</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag accent">HTML</span>
+          <span class="tag accent">CSS</span>
+          <span class="tag">Responsive</span>
+        </div>
+      </a>
+
+      <a href="files_sites/demo_restaurant.html" target="_blank" class="project-card">
+        <div class="project-icon">🍽️</div>
+        <div>
+          <div class="demo-badge">web demo</div>
+          <div class="project-name">Белуга</div>
+        </div>
+        <p class="project-desc">Сайт-визитка ресторана с меню, галереей и формой бронирования стола.</p>
+        <ul class="project-features">
+          <li>Стильный лендинг с атмосферной подачей</li>
+          <li>Интерактивное меню с категориями</li>
+          <li>Форма онлайн-бронирования</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag accent">HTML</span>
+          <span class="tag accent">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </a>
+
+      <a href="files_sites/demo_vetclinic.html" target="_blank" class="project-card">
+        <div class="project-icon">🐾</div>
+        <div>
+          <div class="demo-badge">web demo</div>
+          <div class="project-name">ЛапаЛэнд</div>
+        </div>
+        <p class="project-desc">Сайт ветеринарной клиники с описанием услуг, командой врачей и онлайн-записью.</p>
+        <ul class="project-features">
+          <li>Страница услуг с ценами</li>
+          <li>Карточки специалистов клиники</li>
+          <li>Форма записи на приём</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag accent">HTML</span>
+          <span class="tag accent">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label">// образование и курсы</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2025</div>
+        <div class="edu-title">SKILLBOX</div>
+        <div class="edu-sub">Python-разработчик<br>профессиональный курс</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">до 2026</div>
+        <div class="edu-title">Университет «Синергия»</div>
+        <div class="edu-sub">Неоконченное высшее, 4 курса<br>Гостиничный и ресторанный бизнес</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2020</div>
+        <div class="edu-title">ВТММ</div>
+        <div class="edu-sub">Технология машиностроения<br>Инженер-технолог</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">// контакты</div>
+    <div class="contact-row">
+      <a href="tel:+79381128109" class="contact-item">
+        <span class="contact-icon">📞</span> +7 938 112-8109
+      </a>
+      <a href="mailto:sergqmts@gmail.com" class="contact-item">
+        <span class="contact-icon">✉</span> sergqmts@gmail.com
+      </a>
+      <a href="https://t.me/Rudenich" target="_blank" class="contact-item">
+        <span class="contact-icon">✈</span> @Rudenich
+      </a>
+      <a href="https://github.com/Sergqmts" target="_blank" class="contact-item">
+        <span class="contact-icon">⌥</span> github.com/Sergqmts
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Сергей Руденко · Backend Python Developer · Москва · готов к удалённой работе</p>
+</footer>
+
+</body>
+</html>

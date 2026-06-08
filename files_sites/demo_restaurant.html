@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Белуга — Ресторан</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#f7f3ec;--dark:#1a1610;--gold:#b8945a;--gold2:#d4b06a;--text:#3a3228;--muted:#8a7d6e;--border:rgba(184,148,90,.2)}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text);font-family:'Raleway',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+nav{position:fixed;top:0;width:100%;z-index:100;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:all .3s;background:transparent}
+nav.scrolled{background:rgba(26,22,16,.96);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:0.08em;color:#fff;flex-shrink:0}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:none;gap:24px;list-style:none}
+@media(min-width:640px){.nav-links{display:flex}}
+.nav-links a{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,.7);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-reserve{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:9px 18px;border:1px solid var(--gold);color:var(--gold);transition:all .2s;border-radius:1px;white-space:nowrap}
+.nav-reserve:hover{background:var(--gold);color:var(--dark)}
+
+.hero{min-height:100svh;background:linear-gradient(160deg,#1a1610 0%,#2c2318 50%,#1a1610 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:100px 20px 60px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(184,148,90,.12) 0%,transparent 70%)}
+.hero-ornament{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,16vw,120px);font-weight:300;letter-spacing:0.06em;color:#fff;line-height:0.9;margin-bottom:20px}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:40px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-gold{padding:13px 28px;background:var(--gold);color:var(--dark);font-family:'Raleway',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;border-radius:1px;transition:all .2s}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{padding:13px 28px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;border-radius:1px;transition:all .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 20px;color:var(--gold)}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.about{max-width:680px;margin:0 auto;padding:48px 20px;text-align:center}
+.section-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.about h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,7vw,50px);font-weight:300;line-height:1.2;color:var(--dark);margin-bottom:20px}
+.about h2 em{font-style:italic;color:var(--gold)}
+.about p{color:var(--muted);font-size:14px;line-height:1.9}
+
+.menu-section{background:var(--dark);padding:56px 20px}
+.menu-inner{max-width:860px;margin:0 auto}
+.menu-section .section-label,.menu-section h2{text-align:center;display:block}
+.menu-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,7vw,50px);font-weight:300;color:#fff;margin-bottom:36px}
+.menu-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)}
+.menu-tab{padding:10px 18px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.menu-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-items{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:600px){.menu-items{grid-template-columns:1fr 1fr}}
+.menu-item{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;transition:background .2s}
+.menu-item:hover{background:rgba(255,255,255,.02)}
+.mi-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:#fff;margin-bottom:3px}
+.mi-desc{font-size:11px;color:rgba(255,255,255,.35);line-height:1.5}
+.mi-price{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);white-space:nowrap;flex-shrink:0}
+
+.ambiance{padding:56px 20px}
+.ambiance-inner{max-width:960px;margin:0 auto}
+.ambiance h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,7vw,50px);font-weight:300;text-align:center;margin-bottom:32px}
+.photo-grid{display:grid;gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:160px 160px}
+@media(min-width:600px){.photo-grid{grid-template-columns:1fr 1fr 1fr;grid-template-rows:220px 220px}}
+.photo{border-radius:2px;overflow:hidden}
+.photo.tall{grid-row:span 2}
+.photo-fill{width:100%;height:100%;display:block}
+.p1{background:linear-gradient(135deg,#2c1810,#5c3820)}
+.p2{background:linear-gradient(135deg,#1a2c1a,#2d5a2d)}
+.p3{background:linear-gradient(135deg,#1a1a2c,#2d2d5a)}
+.p4{background:linear-gradient(135deg,#2c2218,#6b4a28)}
+.p5{background:linear-gradient(135deg,#2c1a22,#5a2840)}
+
+.reservation{background:var(--dark);padding:56px 20px;text-align:center}
+.reservation .section-label{color:var(--gold);margin-bottom:10px;display:block}
+.reservation h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,7vw,50px);font-weight:300;color:#fff;margin-bottom:12px}
+.reservation p{color:rgba(255,255,255,.4);margin-bottom:32px;font-size:13px}
+.res-form{display:grid;grid-template-columns:1fr;gap:10px;max-width:600px;margin:0 auto}
+@media(min-width:500px){.res-form{grid-template-columns:1fr 1fr}}
+.res-input{padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;font-family:'Raleway',sans-serif;font-size:13px;border-radius:1px;outline:none;transition:border .2s;width:100%}
+.res-input::placeholder{color:rgba(255,255,255,.25)}
+.res-input:focus{border-color:var(--gold)}
+.res-btn-wrap{grid-column:1/-1;text-align:center;margin-top:8px}
+
+.info-strip{background:var(--gold);padding:28px 20px;display:flex;justify-content:center;flex-wrap:wrap;gap:28px}
+.info-item{text-align:center}
+.info-item-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(26,22,16,.5);margin-bottom:3px}
+.info-item-val{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--dark)}
+
+footer{background:var(--dark);padding:32px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+.ft-logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;letter-spacing:0.1em}
+.ft-logo span{color:var(--gold)}
+footer p{font-size:11px;color:rgba(255,255,255,.25);margin-top:10px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">Белу<span>га</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Меню</a></li>
+    <li><a href="#">Атмосфера</a></li>
+    <li><a href="#">О нас</a></li>
+  </ul>
+  <a href="#reservation" class="nav-reserve">Забронировать</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="hero-ornament">✦ &nbsp;Высокая кухня&nbsp; ✦</span>
+    <h1>Бе<em>лу</em>га</h1>
+    <p class="hero-sub">Ресторан современной русской кухни · Москва</p>
+    <div class="hero-btns">
+      <a href="#reservation" class="btn-gold">Забронировать стол</a>
+      <a href="#menu" class="btn-ghost">Смотреть меню</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span>✦</span></div>
+
+<section class="about">
+  <div class="section-label">О ресторане</div>
+  <h2>Русская традиция<br>в <em>современном</em> прочтении</h2>
+  <p>«Белуга» — пространство, где вековые гастрономические традиции России встречаются с авангардными техниками современной кухни. Наш шеф-повар Алексей Громов создаёт блюда, в которых каждый ингредиент рассказывает историю.</p>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-inner">
+    <span class="section-label" style="color:var(--gold)">Наше меню</span>
+    <h2>Избранные блюда</h2>
+    <div class="menu-tabs">
+      <div class="menu-tab active">Закуски</div>
+      <div class="menu-tab">Основные</div>
+      <div class="menu-tab">Десерты</div>
+      <div class="menu-tab">Вина</div>
+    </div>
+    <div class="menu-items">
+      <div class="menu-item">
+        <div><div class="mi-name">Белужья икра с блинами</div><div class="mi-desc">Осетровая икра, гречневые блины, сметана, укроп</div></div>
+        <div class="mi-price">3 800 ₽</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="mi-name">Тартар из оленины</div><div class="mi-desc">Маринованные грибы, ягоды можжевельника, горчичный соус</div></div>
+        <div class="mi-price">1 600 ₽</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="mi-name">Борщ «Белуга»</div><div class="mi-desc">Томлёная говядина, свёкла трёх сортов, крем из хрена</div></div>
+        <div class="mi-price">890 ₽</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="mi-name">Сельдь «под шубой» авторская</div><div class="mi-desc">Балтийская сельдь, свёкла конфи, перепелиные яйца</div></div>
+        <div class="mi-price">720 ₽</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="mi-name">Гребешок с грибным велюте</div><div class="mi-desc">Дальневосточный гребешок, белые грибы, трюфельное масло</div></div>
+        <div class="mi-price">2 100 ₽</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="mi-name">Паштет из утиной печени</div><div class="mi-desc">Бриошь, клюквенный конфитюр, мадера</div></div>
+        <div class="mi-price">980 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ambiance">
+  <div class="ambiance-inner">
+    <h2>Атмосфера</h2>
+    <div class="photo-grid">
+      <div class="photo tall"><div class="photo-fill p1"></div></div>
+      <div class="photo"><div class="photo-fill p2"></div></div>
+      <div class="photo"><div class="photo-fill p3"></div></div>
+      <div class="photo"><div class="photo-fill p4"></div></div>
+      <div class="photo"><div class="photo-fill p5"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reservation" id="reservation">
+  <span class="section-label">Бронирование</span>
+  <h2>Забронировать стол</h2>
+  <p>Ежедневно с 12:00 до 00:00. Для больших компаний — свяжитесь напрямую.</p>
+  <div class="res-form">
+    <input class="res-input" type="text" placeholder="Ваше имя">
+    <input class="res-input" type="tel" placeholder="+7 (___) ___-__-__">
+    <input class="res-input" type="date">
+    <input class="res-input" type="time" value="19:00">
+    <input class="res-input" type="number" placeholder="Кол-во гостей" min="1" max="20">
+    <div class="res-btn-wrap"><a href="#" class="btn-gold" style="display:inline-block">Забронировать →</a></div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="info-item"><div class="info-item-label">Адрес</div><div class="info-item-val">Тверская ул., 18, Москва</div></div>
+  <div class="info-item"><div class="info-item-label">Время работы</div><div class="info-item-val">Пн–Вс, 12:00–00:00</div></div>
+  <div class="info-item"><div class="info-item-label">Телефон</div><div class="info-item-val">+7 (495) 000-00-00</div></div>
+  <div class="info-item"><div class="info-item-label">Средний чек</div><div class="info-item-val">от 4 500 ₽</div></div>
+</div>
+
+<footer>
+  <div class="ft-logo">Белу<span>га</span></div>
+  <p>© 2026 Ресторан «Белуга» · Москва · Все права защищены</p>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>60)
+})
+</script>
+</body>
+</html>

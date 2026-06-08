@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛапаЛэнд — Ветеринарная клиника</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f7f4;--bg2:#ffffff;--bg3:#e8f3ee;
+  --green:#2d8c5e;--green2:#3aab74;--green3:#d4eddf;
+  --teal2:#e0f2f6;--warm:#f5a623;--warm2:#fff4e0;
+  --text:#1e2d25;--text2:#4a6358;--text3:#8aab99;
+  --border:rgba(45,140,94,.12);--radius:16px;--radius2:12px
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 16px;position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-icon{width:34px;height:34px;background:var(--green);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-text{font-size:18px;font-weight:800;color:var(--text)}
+.logo-text span{color:var(--green)}
+.nav-links{display:none;gap:20px;list-style:none}
+@media(min-width:640px){.nav-links{display:flex}}
+.nav-links a{font-size:13px;font-weight:600;color:var(--text2);transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.appt-btn{padding:9px 16px;background:var(--green);color:#fff;border-radius:var(--radius2);font-size:13px;font-weight:700;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.appt-btn:hover{background:var(--green2)}
+
+.hero{max-width:1080px;margin:0 auto;padding:48px 16px 40px;display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+@media(min-width:700px){.hero{grid-template-columns:1fr 1fr;padding:64px 16px}}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--green3);color:var(--green);font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:16px}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Fraunces',serif;font-size:clamp(32px,7vw,54px);font-weight:500;line-height:1.1;color:var(--text);margin-bottom:14px;letter-spacing:-0.02em}
+h1 em{font-style:italic;color:var(--green)}
+.hero-desc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:28px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn-primary{padding:13px 24px;background:var(--green);color:#fff;border-radius:var(--radius2);font-size:14px;font-weight:700;transition:all .2s}
+.btn-primary:hover{background:var(--green2)}
+.btn-secondary{padding:13px 24px;background:var(--bg2);color:var(--text);border:2px solid var(--border);border-radius:var(--radius2);font-size:14px;font-weight:700;transition:all .2s}
+.btn-secondary:hover{border-color:var(--green);color:var(--green)}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.stat-item{text-align:center;min-width:70px}
+.stat-num{font-family:'Fraunces',serif;font-size:26px;font-weight:500;color:var(--green)}
+.stat-label{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.04em}
+.hero-visual{background:linear-gradient(135deg,#c8e6d8,#8ecfb0);border-radius:20px;height:320px;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative;overflow:hidden}
+@media(min-width:700px){.hero-visual{height:420px}}
+.floating-card{position:absolute;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.08);font-size:12px;font-weight:700}
+.fc1{top:16px;right:16px;display:flex;align-items:center;gap:7px;color:var(--green)}
+.fc2{bottom:28px;left:16px;color:var(--text)}
+.fc2 small{display:block;font-size:10px;color:var(--text3);font-weight:400}
+
+.emergency{background:var(--warm2);border:2px solid rgba(245,166,35,.3);border-radius:var(--radius);margin:0 16px;padding:20px;display:flex;align-items:flex-start;gap:16px;max-width:1048px}
+@media(min-width:600px){.emergency{margin:0 auto;padding:20px 28px;align-items:center}}
+.emerg-icon{font-size:28px;flex-shrink:0}
+.emerg-text h3{font-size:16px;font-weight:800;color:var(--text);margin-bottom:2px}
+.emerg-text p{font-size:12px;color:var(--text2)}
+.emerg-phone{font-family:'Fraunces',serif;font-size:18px;font-weight:500;color:var(--warm);white-space:nowrap;margin-top:8px}
+@media(min-width:600px){.emerg-phone{margin-top:0;margin-left:auto}}
+
+.services{background:var(--bg2);padding:56px 16px;margin-top:36px}
+.services-inner{max-width:1080px;margin:0 auto}
+.section-tag{font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.section-title{font-family:'Fraunces',serif;font-size:clamp(26px,5vw,40px);font-weight:500;color:var(--text);margin-bottom:6px;letter-spacing:-0.02em}
+.section-sub{font-size:14px;color:var(--text2);margin-bottom:32px;max-width:480px}
+.services-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:500px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:800px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+.service-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .25s;cursor:pointer}
+.service-card:hover{background:var(--bg2);border-color:var(--green);transform:translateY(-2px)}
+.service-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.si-green{background:var(--green3)}
+.si-teal{background:var(--teal2)}
+.si-warm{background:var(--warm2)}
+.service-name{font-size:15px;font-weight:800;color:var(--text);margin-bottom:5px}
+.service-desc{font-size:13px;color:var(--text2);line-height:1.7}
+.service-price{font-size:12px;font-weight:700;color:var(--green);margin-top:10px}
+
+.doctors{padding:56px 16px;max-width:1080px;margin:0 auto}
+.doctors-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}
+@media(min-width:500px){.doctors-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:800px){.doctors-grid{grid-template-columns:repeat(3,1fr)}}
+.doctor-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .2s}
+.doctor-card:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(45,140,94,.1)}
+.doctor-photo{height:180px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.dp1{background:linear-gradient(135deg,#d4eddf,#a8d8c0)}
+.dp2{background:linear-gradient(135deg,#cce8f2,#99d1e6)}
+.dp3{background:linear-gradient(135deg,#fde8c8,#fad49e)}
+.doctor-info{padding:18px}
+.doctor-name{font-size:16px;font-weight:800;color:var(--text);margin-bottom:3px}
+.doctor-spec{font-size:11px;font-weight:700;color:var(--green);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.07em}
+.doctor-exp{font-size:12px;color:var(--text2)}
+.doctor-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.dtag{font-size:10px;font-weight:700;padding:3px 9px;background:var(--green3);color:var(--green);border-radius:20px}
+
+.appointment{background:var(--green);padding:56px 16px;text-align:center}
+.appt-inner{max-width:720px;margin:0 auto}
+.appt-inner .section-tag{color:rgba(255,255,255,.6)}
+.appt-inner .section-title{color:#fff;margin-bottom:10px}
+.appt-inner > p{color:rgba(255,255,255,.7);margin-bottom:32px;font-size:14px}
+.appt-form{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+@media(min-width:500px){.appt-form{grid-template-columns:1fr 1fr}}
+.appt-input,.appt-select{padding:13px 16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:500;border-radius:var(--radius2);outline:none;transition:border .2s;width:100%}
+.appt-input::placeholder{color:rgba(255,255,255,.5)}
+.appt-input:focus,.appt-select:focus{border-color:rgba(255,255,255,.5)}
+.appt-select option{background:#2d8c5e}
+.btn-white{display:inline-block;padding:14px 40px;background:#fff;color:var(--green);border-radius:var(--radius2);font-size:15px;font-weight:800;transition:all .2s}
+.btn-white:hover{transform:translateY(-1px)}
+
+footer{background:var(--text);color:rgba(255,255,255,.5);padding:32px 16px;text-align:center;font-size:12px;margin-top:0}
+.ft-logo-wrap{font-family:'Fraunces',serif;font-size:22px;color:#fff;margin-bottom:6px}
+.ft-logo-wrap span{color:#6fd4a2}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">🐾</div>
+      <div class="logo-text">Лапа<span>Лэнд</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href=".doctors">Врачи</a></li>
+      <li><a href="#">Цены</a></li>
+    </ul>
+    <a href="#appointment" class="appt-btn">Записаться</a>
+  </div>
+</nav>
+
+<section style="padding:0">
+  <div class="hero">
+    <div>
+      <div class="hero-badge">Работаем круглосуточно</div>
+      <h1>Забота о ваших<br><em>питомцах</em><br>с душой</h1>
+      <p class="hero-desc">Современная ветеринарная клиника с опытными врачами, диагностическим оборудованием и лабораторией на месте. Принимаем кошек, собак, птиц и экзотических животных.</p>
+      <div class="hero-btns">
+        <a href="#appointment" class="btn-primary">Записаться на приём</a>
+        <a href="#services" class="btn-secondary">Наши услуги</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">12 000+</div><div class="stat-label">Пациентов</div></div>
+        <div class="stat-item"><div class="stat-num">15</div><div class="stat-label">Врачей</div></div>
+        <div class="stat-item"><div class="stat-num">8 лет</div><div class="stat-label">На рынке</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      🐶
+      <div class="floating-card fc1">✅ Здоров!</div>
+      <div class="floating-card fc2">Бим, 3 года, лабрадор<small>Последний приём: 01.06.2026</small></div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1080px;margin:0 auto 40px;padding:0 16px">
+  <div class="emergency">
+    <div class="emerg-icon">🚨</div>
+    <div class="emerg-text">
+      <h3>Экстренная помощь 24/7</h3>
+      <p>Наша скорая ветеринарная помощь работает круглосуточно без выходных.</p>
+    </div>
+    <div class="emerg-phone">+7 (800) 111-11-11</div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-tag">Что мы делаем</div>
+    <div class="section-title">Полный спектр услуг</div>
+    <div class="section-sub">От плановых осмотров до сложных хирургических операций — всё под одной крышей.</div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon si-green">🩺</div><div class="service-name">Первичный осмотр</div><div class="service-desc">Полный осмотр животного, оценка состояния здоровья, рекомендации.</div><div class="service-price">от 900 ₽</div></div>
+      <div class="service-card"><div class="service-icon si-teal">💉</div><div class="service-name">Вакцинация</div><div class="service-desc">Комплексная вакцинация от основных заболеваний импортными и отечественными препаратами.</div><div class="service-price">от 1 200 ₽</div></div>
+      <div class="service-card"><div class="service-icon si-green">🔬</div><div class="service-name">Диагностика</div><div class="service-desc">УЗИ, рентген, анализы крови и мочи. Собственная лаборатория — результаты за 1 час.</div><div class="service-price">от 700 ₽</div></div>
+      <div class="service-card"><div class="service-icon si-warm">🏥</div><div class="service-name">Хирургия</div><div class="service-desc">Плановые и экстренные операции. Наблюдение после операции 24/7.</div><div class="service-price">от 5 000 ₽</div></div>
+      <div class="service-card"><div class="service-icon si-teal">🦷</div><div class="service-name">Стоматология</div><div class="service-desc">Чистка зубного камня, удаление зубов, лечение дёсен под анестезией.</div><div class="service-price">от 2 500 ₽</div></div>
+      <div class="service-card"><div class="service-icon si-green">🏠</div><div class="service-name">Вызов на дом</div><div class="service-desc">Врач приедет к вам — для плановых осмотров, вакцинации или забора анализов.</div><div class="service-price">от 2 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="doctors">
+  <div class="section-tag">Наша команда</div>
+  <div class="section-title">Опытные врачи</div>
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <div class="doctor-photo dp1">👩‍⚕️</div>
+      <div class="doctor-info">
+        <div class="doctor-name">Елена Смирнова</div>
+        <div class="doctor-spec">Терапевт, хирург</div>
+        <div class="doctor-exp">Опыт 12 лет · Кандидат наук</div>
+        <div class="doctor-tags"><span class="dtag">Собаки</span><span class="dtag">Кошки</span><span class="dtag">Хирургия</span></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-photo dp2">👨‍⚕️</div>
+      <div class="doctor-info">
+        <div class="doctor-name">Андрей Козлов</div>
+        <div class="doctor-spec">Диагност, кардиолог</div>
+        <div class="doctor-exp">Опыт 8 лет · УЗИ-специалист</div>
+        <div class="doctor-tags"><span class="dtag">УЗИ</span><span class="dtag">Кардио</span><span class="dtag">Онко</span></div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-photo dp3">👩‍⚕️</div>
+      <div class="doctor-info">
+        <div class="doctor-name">Мария Волкова</div>
+        <div class="doctor-spec">Экзотические животные</div>
+        <div class="doctor-exp">Опыт 6 лет · Рептилии, птицы</div>
+        <div class="doctor-tags"><span class="dtag">Птицы</span><span class="dtag">Рептилии</span><span class="dtag">Грызуны</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="appointment" id="appointment">
+  <div class="appt-inner">
+    <div class="section-tag">Онлайн-запись</div>
+    <div class="section-title">Запишитесь прямо сейчас</div>
+    <p>Подтверждение придёт на телефон в течение 5 минут.</p>
+    <div class="appt-form">
+      <input class="appt-input" type="text" placeholder="Ваше имя">
+      <input class="appt-input" type="tel" placeholder="+7 (___) ___-__-__">
+      <input class="appt-input" type="text" placeholder="Кличка и вид питомца">
+      <select class="appt-select">
+        <option>Выберите услугу</option>
+        <option>Первичный осмотр</option>
+        <option>Вакцинация</option>
+        <option>Диагностика</option>
+        <option>Хирургия</option>
+        <option>Стоматология</option>
+        <option>Вызов на дом</option>
+      </select>
+      <input class="appt-input" type="date">
+      <select class="appt-select">
+        <option>Выберите врача</option>
+        <option>Елена Смирнова</option>
+        <option>Андрей Козлов</option>
+        <option>Мария Волкова</option>
+        <option>Любой свободный</option>
+      </select>
+    </div>
+    <a href="#" class="btn-white">Записаться на приём →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo-wrap">Лапа<span>Лэнд</span></div>
+  <p>© 2026 Ветеринарная клиника «ЛапаЛэнд» · Москва, ул. Лесная 14 · Работаем 24/7</p>
+</footer>
+
+</body>
+</html>
